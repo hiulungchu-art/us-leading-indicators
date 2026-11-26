@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-26 06:05 HKT",
-  "generated_at_utc": "2026-11-25T22:05:40Z",
+  "generated_at": "2026-11-27 06:03 HKT",
+  "generated_at_utc": "2026-11-26T22:03:36Z",
   "disclaimer_zh": "公開模型數值，非本站預測、非投資建議。",
   "disclaimer_en": "Published model figures — not this site's forecast. Not investment advice.",
   "models": [
@@ -89,7 +89,7 @@
         "name": "標普500",
         "vote": 0,
         "risk_contrib": 50.0,
-        "detail": "相對近期 -1.6%"
+        "detail": "相對近期 -3.2%"
       }
     ],
     "note_zh": "由本頁同一套領先指標投票映射而成，唔係概率校準、未做歷史股災回測，唔係投資建議。",
