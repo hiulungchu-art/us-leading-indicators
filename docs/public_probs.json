@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28 05:46 HKT",
-  "generated_at_utc": "2026-11-27T21:46:23Z",
+  "generated_at": "2026-12-01 11:26 HKT",
+  "generated_at_utc": "2026-12-01T03:26:25Z",
   "disclaimer_zh": "公開模型數值，非本站預測、非投資建議。",
   "disclaimer_en": "Published model figures — not this site's forecast. Not investment advice.",
   "models": [
@@ -26,7 +26,7 @@
       },
       "note_zh": "公開模型（NY Fed / Estrella–Mishkin 類期限利差 probit），非本站預測、非投資建議。官方 CSV/XLS 目前未提供；數值來自官方 PDF 圖表及／或以 FRED T10Y3M 月均套用其公開參數。",
       "note_en": "Published NY Fed model, not this site's forecast. Not investment advice.",
-      "probit_crosscheck_pct": 13.436
+      "probit_crosscheck_pct": 16.8676
     },
     {
       "id": "chauvet_piger_smoothed",
@@ -65,7 +65,7 @@
         "name": "2s10s",
         "vote": 1,
         "risk_contrib": 0.0,
-        "detail": "+0.24 pp 正斜率"
+        "detail": "+0.19 pp 正斜率"
       },
       {
         "name": "ISM PMI",
@@ -81,15 +81,15 @@
       },
       {
         "name": "HY OAS",
-        "vote": -1,
-        "risk_contrib": 100.0,
-        "detail": "3.77%（走闊）"
+        "vote": 0,
+        "risk_contrib": 50.0,
+        "detail": "3.68% 中性"
       },
       {
         "name": "標普500",
-        "vote": 0,
-        "risk_contrib": 50.0,
-        "detail": "相對近期 -3.4%"
+        "vote": -1,
+        "risk_contrib": 100.0,
+        "detail": "相對近期 -5.1%"
       }
     ],
     "note_zh": "由本頁同一套領先指標投票映射而成，唔係概率校準、未做歷史股災回測，唔係投資建議。",
