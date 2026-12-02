@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01 11:26 HKT",
-  "generated_at_utc": "2026-12-01T03:26:25Z",
+  "generated_at": "2026-12-02 19:30 HKT",
+  "generated_at_utc": "2026-12-02T11:30:15Z",
   "disclaimer_zh": "公開模型數值，非本站預測、非投資建議。",
   "disclaimer_en": "Published model figures — not this site's forecast. Not investment advice.",
   "models": [
@@ -31,10 +31,10 @@
     {
       "id": "chauvet_piger_smoothed",
       "primary": false,
-      "value_pct": 0.4,
-      "value_pct_raw": 0.4,
-      "date": "2026-09",
-      "observation_date": "2026-09-01",
+      "value_pct": 1.18,
+      "value_pct_raw": 1.18,
+      "date": "2026-10",
+      "observation_date": "2026-10-01",
       "model_name": "Smoothed U.S. Recession Probabilities (Chauvet–Piger)",
       "model_name_zh": "平滑美國衰退概率（Chauvet–Piger，當前狀態）",
       "source_url": "https://fred.stlouisfed.org/series/RECPROUSM156N",
@@ -48,9 +48,9 @@
     "id": "site_rule_risk",
     "label_zh": "本站規則評估 · 衰退／急挫風險",
     "label_en": "Site rule-based recession/crash risk",
-    "value_pct": 30.0,
-    "value_pct_raw": 30.0,
-    "score": 2,
+    "value_pct": 20.0,
+    "value_pct_raw": 20.0,
+    "score": 3,
     "votes_cast": 5,
     "status": "偏牛",
     "status_en": "Lean bullish",
@@ -83,13 +83,13 @@
         "name": "HY OAS",
         "vote": 0,
         "risk_contrib": 50.0,
-        "detail": "3.68% 中性"
+        "detail": "3.60% 中性"
       },
       {
         "name": "標普500",
-        "vote": -1,
-        "risk_contrib": 100.0,
-        "detail": "相對近期 -5.1%"
+        "vote": 0,
+        "risk_contrib": 50.0,
+        "detail": "相對近期 -4.9%"
       }
     ],
     "note_zh": "由本頁同一套領先指標投票映射而成，唔係概率校準、未做歷史股災回測，唔係投資建議。",
@@ -111,7 +111,7 @@
       "t10y3m": "eco3min_fred_mirror",
       "recpro": "local_fred_cache"
     },
-    "site_risk_note_zh": "本站規則評估而家 30.0% 係領先指標投票映射，唔係概率校準、未做股災回測，所以對照表只放 NY Fed / Chauvet–Piger 公開模型。",
+    "site_risk_note_zh": "本站規則評估而家 20.0% 係領先指標投票映射，唔係概率校準、未做股災回測，所以對照表只放 NY Fed / Chauvet–Piger 公開模型。",
     "site_risk_note_en": "Site rule risk is a transparent vote mapping — not a calibrated probability and not backtested to crashes. Crash history table covers published models only.",
     "rows": [
       {
@@ -134,9 +134,9 @@
         },
         "chauvet_piger": {
           "available": true,
-          "value_pct": 0.4,
-          "value_pct_raw": 0.4,
-          "obs_ym": "2026-09",
+          "value_pct": 1.18,
+          "value_pct_raw": 1.18,
+          "obs_ym": "2026-10",
           "method": "fred_csv",
           "source_note": "FRED RECPROUSM156N"
         }
@@ -542,6 +542,6 @@
       "nyfed_alpha": -0.5333,
       "nyfed_beta": -0.633
     },
-    "site_risk_current_pct": 30.0
+    "site_risk_current_pct": 20.0
   }
 }
