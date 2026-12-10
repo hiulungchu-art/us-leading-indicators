@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09 07:52 HKT",
-  "generated_at_utc": "2026-12-08T23:52:40Z",
+  "generated_at": "2026-12-10 11:52 HKT",
+  "generated_at_utc": "2026-12-10T03:52:12Z",
   "disclaimer_zh": "公開模型數值，非本站預測、非投資建議。",
   "disclaimer_en": "Published model figures — not this site's forecast. Not investment advice.",
   "models": [
@@ -65,7 +65,7 @@
         "name": "2s10s",
         "vote": 1,
         "risk_contrib": 0.0,
-        "detail": "+0.18 pp 正斜率"
+        "detail": "+0.14 pp 正斜率"
       },
       {
         "name": "ISM PMI",
@@ -83,13 +83,13 @@
         "name": "HY OAS",
         "vote": 0,
         "risk_contrib": 50.0,
-        "detail": "3.63% 中性"
+        "detail": "3.60% 中性"
       },
       {
         "name": "標普500",
         "vote": -1,
         "risk_contrib": 100.0,
-        "detail": "相對近期 -6.5%"
+        "detail": "相對近期 -6.9%"
       }
     ],
     "note_zh": "由本頁同一套領先指標投票映射而成，唔係概率校準、未做歷史股災回測，唔係投資建議。",
