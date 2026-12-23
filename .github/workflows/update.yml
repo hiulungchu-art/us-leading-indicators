@@ -1,10 +1,24 @@
-name: Update FRED data
+name: Update FRED & Macro data
 
 on:
   schedule:
-    # Mon–Fri 13:00 UTC ≈ after US morning FRED updates
-    - cron: "0 13 * * 1-5"
+    # Mon-Fri 4x/day UTC:
+    #   13:00 UTC (21:00 HKT) — US morning macro releases (8:30 AM ET)
+    #   16:00 UTC (00:00 HKT) — US midday / ISM & sentiment prints
+    #   20:30 UTC (04:30 HKT) — US market close + Treasury H.15
+    #   23:30 UTC (07:30 HKT) — FRED end-of-day settlement
+    - cron: "0 13,16 * * 1-5"
+    - cron: "30 20,23 * * 1-5"
   workflow_dispatch:
+    inputs:
+      rebuild_history:
+        description: "Also rebuild full docs/history_ref.json"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: write
@@ -25,10 +39,24 @@ jobs:
       - name: Install pdftotext (NY Fed Prob_Rec.pdf)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
 
-      - name: Fetch FRED → docs JSON
+      - name: Rebuild historical normals (weekly Monday or manual)
+        if: ${{ github.event.inputs.rebuild_history == 'true' || (github.event_name == 'schedule' && github.event.schedule == '0 13,16 * * 1-5') }}
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          DOW=$(date -u +%u)
+          HOUR=$(date -u +%H)
+          if [ "${{ github.event.inputs.rebuild_history }}" = "true" ] || { [ "$DOW" = "1" ] && [ "$HOUR" -ge 13 ] && [ "$HOUR" -le 14 ]; }; then
+            python scripts/build_history_ref.py || echo "history_ref rebuild warning (kept previous)"
+          fi
+
+      - name: Fetch FRED + NY Fed → docs JSON
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python scripts/fetch_fred.py
+
+      - name: Fetch intraday market snapshot → docs/live.json
+        run: python scripts/fetch_live.py || echo "live snapshot warning (non-fatal)"
 
       - name: Sanity-check JSON (never commit HTML 400 artifacts)
         run: |
@@ -50,8 +78,7 @@ jobs:
                   fail(f"corrupt date for {sid}: {date!r}")
               if not isinstance(val, (int, float)):
                   fail(f"non-numeric {sid}: {val!r}")
-              # CSS font-weight 400 artifact
-              if sid in ("T10Y2Y", "T10YFF", "BAMLH0A0HYM2", "DFF", "UNRATE") and float(val) >= 50:
+              if sid in ("T10Y2Y", "T10Y3M", "T10YFF", "BAMLH0A0HYM2", "DFF", "DGS3MO", "DGS2", "DGS5", "DGS10", "DGS30", "DFII10", "T10YIE", "UNRATE", "SAHMREALTIME") and float(val) >= 50:
                   fail(f"implausible {sid}={val}")
 
           for m in probs.get("models") or []:
@@ -66,18 +93,25 @@ jobs:
           if site is not None and not (0.0 <= float(site) <= 100.0):
               fail(f"site_risk={site} outside 0–100")
 
-          print("sanity OK", data.get("generated_at"), "models=", len(probs.get("models") or []))
+          bull = ((data.get("macro_engine") or {}).get("five_pillars") or {}).get("composite_bull_score")
+          if bull is not None and not (0.0 <= float(bull) <= 100.0):
+              fail(f"composite_bull_score={bull} outside 0–100")
+
+          print("sanity OK", data.get("generated_at"), "series=", len(data.get("fred") or {}), "models=", len(probs.get("models") or []), "bull=", bull)
           PY
 
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data.json docs/public_probs.json
+          git add docs/data.json docs/public_probs.json docs/history_ref.json
+          if [ -f docs/live.json ]; then
+            git add docs/live.json
+          fi
           if git diff --staged --quiet; then
             echo "No data change"
           else
-            git commit -m "Auto: FRED refresh $(date -u '+%Y-%m-%d')"
+            git commit -m "Auto: FRED & macro refresh $(date -u '+%Y-%m-%d %H:%M UTC')"
             git pull --rebase --autostash origin main
             git push
           fi

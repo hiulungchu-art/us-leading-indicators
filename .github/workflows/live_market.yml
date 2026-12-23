@@ -1,0 +1,43 @@
+name: Live Intraday Market Feed
+
+on:
+  schedule:
+    # Every 15 minutes during US market hours (Mon-Fri 13:00-21:45 UTC ≈ 09:00-17:45 ET)
+    - cron: "*/15 13-21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-market-feed
+  cancel-in-progress: true
+
+jobs:
+  live-feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch intraday quotes → docs/live.json
+        run: python scripts/fetch_live.py
+
+      - name: Publish live.json to orphan live-data branch (zero main commit bloat)
+        run: |
+          mkdir -p /tmp/live-publish
+          cp docs/live.json /tmp/live-publish/live.json
+          cd /tmp/live-publish
+          git init -b live-data
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add live.json
+          git commit -m "Live market snapshot $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin live-data

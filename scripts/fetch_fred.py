@@ -39,18 +39,44 @@ NYFED_PDF = "https://www.newyorkfed.org/medialibrary/media/research/capital_mark
 
 # Approx. history windows for sparklines (calendar days of lookback)
 SERIES = {
-    "T10Y2Y": {"label_zh": "2s10s 孳息曲線", "label_en": "2s10s yield curve", "unit": "pp", "lookback_days": 120, "freq": "d"},
-    "T10YFF": {"label_zh": "10年−聯邦基金", "label_en": "10y−Fed Funds", "unit": "pp", "lookback_days": 120, "freq": "d"},
-    "DFF": {"label_zh": "有效聯邦基金利率", "label_en": "Effective Fed Funds", "unit": "%", "lookback_days": 120, "freq": "d"},
-    "ICSA": {"label_zh": "初領失業救濟", "label_en": "Initial jobless claims", "unit": "claims", "lookback_days": 180, "freq": "w"},
-    "IC4WSA": {"label_zh": "初領4週平均", "label_en": "Claims 4-week avg", "unit": "claims", "lookback_days": 180, "freq": "w"},
-    "BAMLH0A0HYM2": {"label_zh": "美高收益OAS", "label_en": "US HY OAS", "unit": "%", "lookback_days": 120, "freq": "d"},
-    "PERMIT": {"label_zh": "建築許可", "label_en": "Building permits", "unit": "SAAR thou", "lookback_days": 730, "freq": "m"},
-    "HOUST": {"label_zh": "房屋開工", "label_en": "Housing starts", "unit": "SAAR thou", "lookback_days": 730, "freq": "m"},
-    "UMCSENT": {"label_zh": "密歇根消費者信心", "label_en": "Michigan sentiment", "unit": "index", "lookback_days": 730, "freq": "m"},
-    "SP500": {"label_zh": "標普500", "label_en": "S&P 500", "unit": "index", "lookback_days": 180, "freq": "d"},
-    "UNRATE": {"label_zh": "失業率", "label_en": "Unemployment rate", "unit": "%", "lookback_days": 730, "freq": "m"},
-    "PAYEMS": {"label_zh": "非農就業", "label_en": "Nonfarm payrolls", "unit": "thou", "lookback_days": 730, "freq": "m"},
+    # 利率與殖利率曲線
+    "T10Y2Y": {"label_zh": "2s10s 孳息曲線", "label_en": "2s10s yield curve", "unit": "pp", "lookback_days": 560, "freq": "d", "category": "rates", "higher_is_better": True},
+    "T10Y3M": {"label_zh": "10年−3個月利差", "label_en": "10y−3m Treasury spread", "unit": "pp", "lookback_days": 560, "freq": "d", "category": "rates", "higher_is_better": True},
+    "T10YFF": {"label_zh": "10年−聯邦基金", "label_en": "10y−Fed Funds", "unit": "pp", "lookback_days": 365, "freq": "d", "category": "rates", "higher_is_better": True},
+    "DGS3MO": {"label_zh": "3個月美債殖利率", "label_en": "US 3M Treasury yield", "unit": "%", "lookback_days": 220, "freq": "d", "category": "rates", "higher_is_better": None},
+    "DGS2": {"label_zh": "2年期美債殖利率", "label_en": "US 2Y Treasury yield", "unit": "%", "lookback_days": 220, "freq": "d", "category": "rates", "higher_is_better": None},
+    "DGS5": {"label_zh": "5年期美債殖利率", "label_en": "US 5Y Treasury yield", "unit": "%", "lookback_days": 220, "freq": "d", "category": "rates", "higher_is_better": None},
+    "DGS10": {"label_zh": "10年期美債殖利率", "label_en": "US 10Y Treasury yield", "unit": "%", "lookback_days": 220, "freq": "d", "category": "rates", "higher_is_better": None},
+    "DGS30": {"label_zh": "30年期美債殖利率", "label_en": "US 30Y Treasury yield", "unit": "%", "lookback_days": 220, "freq": "d", "category": "rates", "higher_is_better": None},
+    "DFF": {"label_zh": "有效聯邦基金利率", "label_en": "Effective Fed Funds", "unit": "%", "lookback_days": 365, "freq": "d", "category": "rates", "higher_is_better": None},
+    # 流動性與貨幣供給
+    "WALCL": {"label_zh": "聯儲總資產", "label_en": "Fed Total Assets", "unit": "M USD", "lookback_days": 540, "freq": "w", "category": "liquidity", "higher_is_better": True},
+    "WTREGEN": {"label_zh": "美國財政部 TGA", "label_en": "Treasury General Account", "unit": "M USD", "lookback_days": 540, "freq": "w", "category": "liquidity", "higher_is_better": False},
+    "RRPONTSYD": {"label_zh": "隔夜逆回購 ON RRP", "label_en": "Overnight Reverse Repo", "unit": "B USD", "lookback_days": 540, "freq": "d", "category": "liquidity", "higher_is_better": False},
+    "M2SL": {"label_zh": "M2 貨幣供給", "label_en": "M2 Money Supply", "unit": "B USD", "lookback_days": 800, "freq": "m", "category": "liquidity", "higher_is_better": True},
+    # 通脹與實質利率
+    "DFII10": {"label_zh": "10年 TIPS 實質利率", "label_en": "10Y Real Yield (TIPS)", "unit": "%", "lookback_days": 365, "freq": "d", "category": "inflation", "higher_is_better": False},
+    "T10YIE": {"label_zh": "10年預期通脹率", "label_en": "10Y Breakeven Inflation", "unit": "%", "lookback_days": 365, "freq": "d", "category": "inflation", "higher_is_better": None},
+    "CPIAUCSL": {"label_zh": "美國 CPI 物價指數", "label_en": "Headline CPI Index", "unit": "index", "lookback_days": 800, "freq": "m", "category": "inflation", "higher_is_better": False},
+    "PCEPILFE": {"label_zh": "核心 PCE 物價指數", "label_en": "Core PCE Price Index", "unit": "index", "lookback_days": 800, "freq": "m", "category": "inflation", "higher_is_better": False},
+    # 信用與市場壓力
+    "BAMLH0A0HYM2": {"label_zh": "美高收益OAS", "label_en": "US HY OAS", "unit": "%", "lookback_days": 365, "freq": "d", "category": "credit", "higher_is_better": False},
+    "VIXCLS": {"label_zh": "VIX 波動率指數", "label_en": "CBOE VIX", "unit": "index", "lookback_days": 365, "freq": "d", "category": "credit", "higher_is_better": False},
+    "NFCI": {"label_zh": "芝加哥聯儲金融狀況", "label_en": "Chicago Fed NFCI", "unit": "index", "lookback_days": 365, "freq": "w", "category": "credit", "higher_is_better": False},
+    "STLFSI4": {"label_zh": "聖路易斯金融壓力", "label_en": "St. Louis Fed FSI", "unit": "index", "lookback_days": 365, "freq": "w", "category": "credit", "higher_is_better": False},
+    "SP500": {"label_zh": "標普500", "label_en": "S&P 500", "unit": "index", "lookback_days": 420, "freq": "d", "category": "credit", "higher_is_better": True},
+    # 勞動市場
+    "ICSA": {"label_zh": "初領失業救濟", "label_en": "Initial jobless claims", "unit": "claims", "lookback_days": 240, "freq": "w", "category": "labor", "higher_is_better": False},
+    "IC4WSA": {"label_zh": "初領4週平均", "label_en": "Claims 4-week avg", "unit": "claims", "lookback_days": 240, "freq": "w", "category": "labor", "higher_is_better": False},
+    "UNRATE": {"label_zh": "失業率", "label_en": "Unemployment rate", "unit": "%", "lookback_days": 730, "freq": "m", "category": "labor", "higher_is_better": False},
+    "SAHMREALTIME": {"label_zh": "薩姆規則衰退指標", "label_en": "Sahm Rule indicator", "unit": "pp", "lookback_days": 730, "freq": "m", "category": "labor", "higher_is_better": False},
+    "PAYEMS": {"label_zh": "非農就業", "label_en": "Nonfarm payrolls", "unit": "thou", "lookback_days": 730, "freq": "m", "category": "labor", "higher_is_better": True},
+    # 樓市與實體景氣
+    "PERMIT": {"label_zh": "建築許可", "label_en": "Building permits", "unit": "SAAR thou", "lookback_days": 800, "freq": "m", "category": "housing", "higher_is_better": True},
+    "HOUST": {"label_zh": "房屋開工", "label_en": "Housing starts", "unit": "SAAR thou", "lookback_days": 800, "freq": "m", "category": "housing", "higher_is_better": True},
+    "INDPRO": {"label_zh": "工業生產指數", "label_en": "Industrial production", "unit": "index", "lookback_days": 800, "freq": "m", "category": "housing", "higher_is_better": True},
+    "UMCSENT": {"label_zh": "密歇根消費者信心", "label_en": "Michigan sentiment", "unit": "index", "lookback_days": 730, "freq": "m", "category": "housing", "higher_is_better": True},
+    "CFNAIMA3": {"label_zh": "芝加哥聯儲活動指數(3M)", "label_en": "Chicago Fed CFNAI-MA3", "unit": "index", "lookback_days": 730, "freq": "m", "category": "housing", "higher_is_better": True},
 }
 
 HKT = timezone(timedelta(hours=8))
@@ -69,12 +95,31 @@ VALUE_RANGES: dict[str, tuple[float, float]] = {
     "T10Y2Y": (-10.0, 10.0),
     "T10YFF": (-15.0, 15.0),
     "T10Y3M": (-15.0, 15.0),
+    "DGS3MO": (0.0, 25.0),
+    "DGS2": (0.0, 25.0),
+    "DGS5": (0.0, 25.0),
+    "DGS10": (0.0, 25.0),
+    "DGS30": (0.0, 25.0),
     "DFF": (0.0, 30.0),
+    "WALCL": (1_000_000.0, 20_000_000.0),
+    "WTREGEN": (0.0, 5_000_000.0),
+    "RRPONTSYD": (0.0, 5_000.0),
+    "M2SL": (5_000.0, 50_000.0),
+    "DFII10": (-5.0, 15.0),
+    "T10YIE": (-2.0, 10.0),
+    "CPIAUCSL": (100.0, 600.0),
+    "PCEPILFE": (50.0, 400.0),
     "ICSA": (50_000.0, 2_000_000.0),
     "IC4WSA": (50_000.0, 2_000_000.0),
     "BAMLH0A0HYM2": (0.0, 30.0),
+    "VIXCLS": (5.0, 120.0),
+    "NFCI": (-5.0, 10.0),
+    "STLFSI4": (-5.0, 15.0),
+    "SAHMREALTIME": (-1.0, 15.0),
+    "CFNAIMA3": (-10.0, 10.0),
     "PERMIT": (200.0, 5000.0),
     "HOUST": (200.0, 5000.0),
+    "INDPRO": (50.0, 200.0),
     "UMCSENT": (20.0, 120.0),
     "SP500": (100.0, 50_000.0),
     "UNRATE": (0.0, 30.0),
@@ -263,29 +308,101 @@ def sparkline(points: list[tuple[str, float]], max_n: int = 60) -> list[dict[str
     return [{"d": d, "v": round(v, 4)} for d, v in sel]
 
 
+def _point_near_days_ago(points: list[tuple[str, float]], days_ago: int) -> tuple[str, float]:
+    """Find the observation on or before (latest_date - days_ago) on FULL un-downsampled points."""
+    if not points:
+        raise ValueError("empty points")
+    latest_dt = datetime.strptime(points[-1][0], "%Y-%m-%d")
+    target = (latest_dt - timedelta(days=days_ago)).strftime("%Y-%m-%d")
+    hit = points[0]
+    for d, v in points:
+        if d <= target:
+            hit = (d, v)
+        else:
+            break
+    return hit
+
+
+def compute_series_metrics(points: list[tuple[str, float]], series_id: str) -> dict[str, Any]:
+    """Exact multi-horizon deltas & range computed on raw points BEFORE sparkline downsampling."""
+    if not points:
+        return {}
+    latest_d, latest_v = points[-1]
+    prev_v = points[-2][1] if len(points) >= 2 else latest_v
+    d1_date, d1m_v = _point_near_days_ago(points, 30)
+    d3_date, d3m_v = _point_near_days_ago(points, 90)
+    d4w_date, d4w_v = _point_near_days_ago(points, 28)
+
+    def _pct(curr: float, base: float) -> float | None:
+        if base == 0:
+            return None
+        return round(((curr - base) / abs(base)) * 100.0, 2)
+
+    vals = [v for _, v in points]
+    return {
+        "prev_value": round(prev_v, 4),
+        "delta_1obs": round(latest_v - prev_v, 4),
+        "pct_1obs": _pct(latest_v, prev_v),
+        "ref_1m_date": d1_date,
+        "delta_1m": round(latest_v - d1m_v, 4),
+        "pct_1m": _pct(latest_v, d1m_v),
+        "ref_4w_date": d4w_date,
+        "delta_4w": round(latest_v - d4w_v, 4),
+        "pct_4w": _pct(latest_v, d4w_v),
+        "ref_3m_date": d3_date,
+        "delta_3m": round(latest_v - d3m_v, 4),
+        "pct_3m": _pct(latest_v, d3m_v),
+        "high_window": round(max(vals), 4),
+        "low_window": round(min(vals), 4),
+        "n_obs_raw": len(points),
+    }
+
+
 def trend_label(points: list[tuple[str, float]], series_id: str) -> str:
-    """Short zh trend phrase from recent change."""
+    """Short zh trend phrase from exact calendar-day change on raw points."""
     if len(points) < 2:
         return "資料不足"
     latest = points[-1][1]
-    # Compare to ~1 month ago for daily, ~3 obs for weekly, ~2 for monthly
-    if series_id in ("ICSA", "IC4WSA"):
-        ref_idx = max(0, len(points) - 5)
-    elif series_id in ("PERMIT", "HOUST", "UMCSENT", "UNRATE", "PAYEMS"):
-        ref_idx = max(0, len(points) - 3)
+    if series_id in ("ICSA", "IC4WSA", "NFCI", "STLFSI4"):
+        ref = _point_near_days_ago(points, 28)[1]
+    elif series_id in ("PERMIT", "HOUST", "UMCSENT", "UNRATE", "PAYEMS", "SAHMREALTIME", "CFNAIMA3"):
+        ref = _point_near_days_ago(points, 62)[1]
     else:
-        ref_idx = max(0, len(points) - 22)
-    ref = points[ref_idx][1]
+        ref = _point_near_days_ago(points, 30)[1]
     delta = latest - ref
     eps = abs(ref) * 0.002 if ref else 0.01
-    if series_id in ("ICSA", "IC4WSA", "BAMLH0A0HYM2", "UNRATE"):
+    if series_id == "SAHMREALTIME":
+        if latest >= 0.50:
+            return "觸發衰退門檻 (≥0.50)"
+        if latest >= 0.35:
+            return "逼近警戒 (≥0.35)"
+        return "安全區間 (<0.35)"
+    if series_id in ("NFCI", "STLFSI4"):
+        if latest > 0.5:
+            return "顯著收緊／高壓"
+        if latest > 0.0:
+            return "高於平均壓力"
+        return "寬鬆／低壓力" if delta <= 0.05 else "仍寬鬆但略收緊"
+    if series_id == "CFNAIMA3":
+        if latest <= -0.70:
+            return "低於衰退門檻 (≤−0.70)"
+        if latest < 0:
+            return "低於趨勢增長"
+        return "高於趨勢增長"
+    if series_id in ("ICSA", "IC4WSA", "BAMLH0A0HYM2", "UNRATE", "VIXCLS"):
         # higher = worse for cycle
-        if delta > max(eps, 0.02 if series_id == "BAMLH0A0HYM2" else 1000 if "ICS" in series_id else 0.05):
+        thr = (
+            0.02 if series_id == "BAMLH0A0HYM2"
+            else 1000 if "ICS" in series_id
+            else 1.5 if series_id == "VIXCLS"
+            else 0.05
+        )
+        if delta > max(eps, thr):
             return "惡化 ↑"
-        if delta < -max(eps, 0.02 if series_id == "BAMLH0A0HYM2" else 1000 if "ICS" in series_id else 0.05):
+        if delta < -max(eps, thr):
             return "改善 ↓"
         return "大致平穩"
-    if series_id in ("T10Y2Y", "T10YFF"):
+    if series_id in ("T10Y2Y", "T10YFF", "T10Y3M"):
         if latest < 0:
             return "倒掛" if delta <= 0 else "仍倒掛但收窄"
         if delta < -0.05:
@@ -293,12 +410,29 @@ def trend_label(points: list[tuple[str, float]], series_id: str) -> str:
         if delta > 0.05:
             return "走陡"
         return "正斜率穩定"
-    if series_id == "DFF":
+    if series_id in ("DFF", "DGS3MO", "DGS2", "DGS5", "DGS10", "DGS30", "DFII10", "T10YIE"):
         if abs(delta) < 0.05:
             return "大致持平"
         return "上升" if delta > 0 else "下降"
+    if series_id in ("WALCL", "M2SL", "INDPRO"):
+        if delta > abs(ref) * 0.005:
+            return "擴張 ↑"
+        if delta < -abs(ref) * 0.005:
+            return "收縮 ↓"
+        return "大致平穩"
+    if series_id in ("WTREGEN", "RRPONTSYD"):
+        if delta > max(eps, abs(ref) * 0.02):
+            return "回籠 ↑"
+        if delta < -max(eps, abs(ref) * 0.02):
+            return "釋放 ↓"
+        return "大致平穩"
+    if series_id in ("CPIAUCSL", "PCEPILFE"):
+        if delta > abs(ref) * 0.004:
+            return "升溫 ↑"
+        if delta < -abs(ref) * 0.001:
+            return "回落 ↓"
+        return "溫和"
     if series_id == "PAYEMS":
-        # MoM change of level is not great; show direction of last vs prior
         if delta > 50:
             return "就業增加"
         if delta < -50:
@@ -315,11 +449,19 @@ def trend_label(points: list[tuple[str, float]], series_id: str) -> str:
 def format_value(series_id: str, v: float) -> str:
     if series_id in ("ICSA", "IC4WSA"):
         return f"{int(round(v)):,}"
+    if series_id in ("WALCL", "WTREGEN"):
+        return f"{v/1000.0:,.0f}B"
+    if series_id in ("M2SL", "RRPONTSYD"):
+        return f"{v:,.1f}"
     if series_id in ("PERMIT", "HOUST", "PAYEMS"):
         return f"{v:,.0f}"
-    if series_id == "SP500":
+    if series_id in ("SP500", "CPIAUCSL", "PCEPILFE", "INDPRO"):
         return f"{v:,.2f}"
-    if series_id in ("T10Y2Y", "T10YFF", "DFF", "BAMLH0A0HYM2", "UNRATE"):
+    if series_id in (
+        "T10Y2Y", "T10Y3M", "T10YFF", "DGS3MO", "DGS2", "DGS5", "DGS10", "DGS30",
+        "DFF", "DFII10", "T10YIE", "BAMLH0A0HYM2", "UNRATE", "SAHMREALTIME",
+        "NFCI", "STLFSI4", "CFNAIMA3", "VIXCLS",
+    ):
         return f"{v:.2f}"
     return f"{v:.1f}"
 
@@ -328,7 +470,23 @@ def load_manual() -> dict[str, Any]:
     if not MANUAL_PATH.exists():
         return {"indicators": {}, "notes": ""}
     with MANUAL_PATH.open(encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+    today = datetime.now(HKT).date()
+    for _k, ind in (data.get("indicators") or {}).items():
+        if not isinstance(ind, dict):
+            continue
+        ref_str = str(ind.get("released") or ind.get("date") or "").strip()
+        age_days = None
+        try:
+            if DATE_RE.match(ref_str):
+                age_days = max(0, (today - datetime.strptime(ref_str, "%Y-%m-%d").date()).days)
+            elif _re_ym.match(ref_str):
+                age_days = max(0, (today - datetime.strptime(ref_str + "-15", "%Y-%m-%d").date()).days)
+        except Exception:
+            age_days = None
+        ind["age_days"] = age_days
+        ind["is_stale"] = bool(age_days is not None and age_days > 45)
+    return data
 
 
 
@@ -1120,52 +1278,108 @@ def compute_badge(fred: dict[str, Any], manual: dict[str, Any]) -> dict[str, Any
         else:
             add("ISM PMI", 0, f"{pv} 近臨界")
 
-    # 3) Claims trend: latest vs ~4 weeks earlier 4-wk avg or ICSA
+    # 3) Claims trend: exact 4-week delta from raw metrics (avoids sparkline downsampling drift)
     icsa = fred.get("ICSA")
     ic4 = fred.get("IC4WSA")
     claims_src = ic4 or icsa
-    if claims_src and len(claims_src.get("history") or []) >= 5:
-        hist = [(h["d"], h["v"]) for h in claims_src["history"]]
-        # history already sparklined; use value vs value from start of spark if short
-        # Better: re-fetch trend from stored meta
+    if claims_src:
         latest = claims_src["value"]
-        # Prefer comparing IC4WSA level: >250k soft, rising >5% bearish
-        prior = hist[max(0, len(hist) - 5)][1]
-        pct = (latest - prior) / prior if prior else 0
-        if latest > 280000 or pct > 0.08:
-            add("失業救濟", -1, f"{int(latest):,}（相對近期升幅/高水平）")
-        elif latest < 230000 and pct < 0.03:
-            add("失業救濟", 1, f"{int(latest):,} 低位穩定")
+        metrics = claims_src.get("metrics") or {}
+        if metrics.get("pct_4w") is not None:
+            pct = float(metrics["pct_4w"]) / 100.0
+        elif len(claims_src.get("history") or []) >= 5:
+            hist = [(h["d"], h["v"]) for h in claims_src["history"]]
+            prior = hist[max(0, len(hist) - 5)][1]
+            pct = (latest - prior) / prior if prior else 0.0
         else:
-            add("失業救濟", 0, f"{int(latest):,} 中性")
+            pct = 0.0
+        if latest > 280000 or pct > 0.08:
+            add("失業救濟", -1, f"{int(latest):,}（4週 {pct*100:+.1f}%／高水平）")
+        elif latest < 230000 and pct < 0.03:
+            add("失業救濟", 1, f"{int(latest):,} 低位穩定（4週 {pct*100:+.1f}%）")
+        else:
+            add("失業救濟", 0, f"{int(latest):,} 中性（4週 {pct*100:+.1f}%）")
 
-    # 4) HY OAS direction: widen = bearish. Use value thresholds + recent change from history
+    # 4) HY OAS direction: exact 1-month calendar delta from raw metrics
     hy = fred.get("BAMLH0A0HYM2")
     if hy:
         hv = hy["value"]
-        hist = hy.get("history") or []
-        prior = hist[max(0, len(hist) - 22)]["v"] if len(hist) >= 2 else hv
-        widen = hv - prior
+        metrics = hy.get("metrics") or {}
+        if metrics.get("delta_1m") is not None:
+            widen = float(metrics["delta_1m"])
+        else:
+            hist = hy.get("history") or []
+            prior = hist[max(0, len(hist) - 22)]["v"] if len(hist) >= 2 else hv
+            widen = hv - prior
         if hv >= 5.0 or widen >= 0.5:
-            add("HY OAS", -1, f"{hv:.2f}%（走闊）")
+            add("HY OAS", -1, f"{hv:.2f}%（1月 {widen:+.2f} pp 走闊）")
         elif hv <= 3.5 and widen <= 0.15:
-            add("HY OAS", 1, f"{hv:.2f}% 偏緊")
+            add("HY OAS", 1, f"{hv:.2f}% 偏緊（1月 {widen:+.2f} pp）")
         else:
-            add("HY OAS", 0, f"{hv:.2f}% 中性")
+            add("HY OAS", 0, f"{hv:.2f}% 中性（1月 {widen:+.2f} pp）")
 
-    # 5) SPX vs recent (~60 trading days ≈ last ~1/3 of spark)
+    # 5) SPX vs exact 3-month (~90d) window from raw metrics (fixes downsampling mismatch)
     spx = fred.get("SP500")
-    if spx and spx.get("history"):
-        hist = spx["history"]
-        latest = spx["value"]
-        prior = hist[max(0, len(hist) // 3)]["v"]
-        ret = (latest - prior) / prior if prior else 0
-        if ret > 0.03:
-            add("標普500", 1, f"相對近期 +{ret*100:.1f}%")
-        elif ret < -0.05:
-            add("標普500", -1, f"相對近期 {ret*100:.1f}%")
+    if spx:
+        metrics = spx.get("metrics") or {}
+        if metrics.get("pct_3m") is not None:
+            ret = float(metrics["pct_3m"]) / 100.0
+        elif spx.get("history"):
+            hist = spx["history"]
+            latest = spx["value"]
+            prior = hist[max(0, len(hist) // 3)]["v"]
+            ret = (latest - prior) / prior if prior else 0.0
         else:
-            add("標普500", 0, f"相對近期 {ret*100:+.1f}%")
+            ret = 0.0
+        if ret > 0.03:
+            add("標普500", 1, f"近3個月 +{ret*100:.1f}%")
+        elif ret < -0.05:
+            add("標普500", -1, f"近3個月 {ret*100:.1f}%")
+        else:
+            add("標普500", 0, f"近3個月 {ret*100:+.1f}%")
+
+    # Extended institutional early-warning monitors (informational; core 5 votes remain transparent)
+    extended_signals: list[dict[str, Any]] = []
+    sahm = fred.get("SAHMREALTIME")
+    if sahm:
+        sv = float(sahm["value"])
+        extended_signals.append({
+            "id": "SAHMREALTIME",
+            "name": "薩姆規則 Sahm Rule",
+            "value": sv,
+            "status": "alert" if sv >= 0.5 else ("warn" if sv >= 0.35 else "ok"),
+            "detail": f"{sv:.2f} pp（門檻 0.50）",
+        })
+    nfci = fred.get("NFCI")
+    if nfci:
+        nv = float(nfci["value"])
+        extended_signals.append({
+            "id": "NFCI",
+            "name": "芝加哥聯儲 NFCI",
+            "value": nv,
+            "status": "alert" if nv > 0.5 else ("warn" if nv > 0.0 else "ok"),
+            "detail": f"{nv:+.2f}（<0 為寬鬆）",
+        })
+    vix = fred.get("VIXCLS")
+    if vix:
+        vv = float(vix["value"])
+        extended_signals.append({
+            "id": "VIXCLS",
+            "name": "CBOE VIX",
+            "value": vv,
+            "status": "alert" if vv >= 30 else ("warn" if vv >= 20 else "ok"),
+            "detail": f"{vv:.2f}（<20 平靜）",
+        })
+    t3m = fred.get("T10Y3M")
+    if t3m:
+        tv = float(t3m["value"])
+        extended_signals.append({
+            "id": "T10Y3M",
+            "name": "10y−3m 利差",
+            "value": tv,
+            "status": "alert" if tv < -0.25 else ("warn" if tv < 0 else "ok"),
+            "detail": f"{tv:+.2f} pp（NY Fed 核心輸入）",
+        })
 
     score = sum(v["vote"] for v in votes)
     n = len(votes) or 1
@@ -1189,6 +1403,7 @@ def compute_badge(fred: dict[str, Any], manual: dict[str, Any]) -> dict[str, Any
         "score": score,
         "votes_cast": n,
         "votes": votes,
+        "extended_signals": extended_signals,
         "rule_summary_zh": "票數加總：≥+2 偏牛；≤−2 偏熊；其餘過渡。訊號：2s10s、ISM PMI、失業救濟、HY OAS、標普500。",
     }
 
@@ -1284,7 +1499,11 @@ def fetch_h15_treasury_spreads() -> dict[str, list[tuple[str, float]]]:
         raise RuntimeError("H.15: Time Period header not found")
     t10y2y: list[tuple[str, float]] = []
     t10y3m: list[tuple[str, float]] = []
-    t10yff_approx: list[tuple[str, float]] = []  # unused; DFF separate
+    dgs3mo: list[tuple[str, float]] = []
+    dgs2: list[tuple[str, float]] = []
+    dgs5: list[tuple[str, float]] = []
+    dgs10: list[tuple[str, float]] = []
+    dgs30: list[tuple[str, float]] = []
     for r in rows[data_start:]:
         if len(r) < 10:
             continue
@@ -1299,17 +1518,40 @@ def fetch_h15_treasury_spreads() -> dict[str, list[tuple[str, float]]]:
                 return float(cell)
             except ValueError:
                 return None
-        y2, y3m, y10 = _f(r[5]), _f(r[2]), _f(r[9])
+        y3m, y2, y5, y10 = _f(r[2]), _f(r[5]), _f(r[7]), _f(r[9])
+        y30 = _f(r[11]) if len(r) > 11 else None
+        if y3m is not None:
+            dgs3mo.append((d, round(y3m, 4)))
+        if y2 is not None:
+            dgs2.append((d, round(y2, 4)))
+        if y5 is not None:
+            dgs5.append((d, round(y5, 4)))
+        if y10 is not None:
+            dgs10.append((d, round(y10, 4)))
+        if y30 is not None:
+            dgs30.append((d, round(y30, 4)))
         if y10 is not None and y2 is not None:
             t10y2y.append((d, round(y10 - y2, 4)))
         if y10 is not None and y3m is not None:
             t10y3m.append((d, round(y10 - y3m, 4)))
     if not t10y2y:
         raise RuntimeError("H.15: no T10Y2Y points")
-    return {"T10Y2Y": t10y2y, "T10Y3M": t10y3m}
+    return {
+        "T10Y2Y": t10y2y,
+        "T10Y3M": t10y3m,
+        "DGS3MO": dgs3mo,
+        "DGS2": dgs2,
+        "DGS5": dgs5,
+        "DGS10": dgs10,
+        "DGS30": dgs30,
+    }
 
 
-def fetch_one(series_id: str, meta: dict[str, Any], api_key: str | None) -> dict[str, Any]:
+def fetch_one(
+    series_id: str,
+    meta: dict[str, Any],
+    api_key: str | None,
+) -> tuple[dict[str, Any], list[tuple[str, float]]]:
     start = start_for(meta["lookback_days"])
     points: list[tuple[str, float]] | None = None
     source: str = "unknown"
@@ -1330,11 +1572,13 @@ def fetch_one(series_id: str, meta: dict[str, Any], api_key: str | None) -> dict
         except Exception as e:
             errors.append(f"csv:{e}")
 
-    # Fed H.15 fallback for 2s10s when FRED graph/API are in maintenance
-    if points is None and series_id == "T10Y2Y":
+    # Fed H.15 fallback for Treasury yields & spreads when FRED graph/API are in maintenance
+    if points is None and series_id in ("T10Y2Y", "T10Y3M", "DGS3MO", "DGS2", "DGS5", "DGS10", "DGS30"):
         try:
-            points = fetch_h15_treasury_spreads()["T10Y2Y"]
-            source = "fed_h15_derived"
+            h15 = fetch_h15_treasury_spreads().get(series_id)
+            if h15:
+                points = h15
+                source = "fed_h15_derived"
         except Exception as e:
             errors.append(f"h15:{e}")
 
@@ -1350,19 +1594,512 @@ def fetch_one(series_id: str, meta: dict[str, Any], api_key: str | None) -> dict
     latest_d, latest_v = points[-1]
     if not _series_value_ok(series_id, latest_d, latest_v):
         raise RuntimeError(f"{series_id}: latest observation failed sanity ({latest_d}, {latest_v})")
-    return {
+    metrics = compute_series_metrics(points, series_id)
+    row = {
         "id": series_id,
         "label_zh": meta["label_zh"],
         "label_en": meta["label_en"],
         "unit": meta["unit"],
+        "freq": meta.get("freq"),
+        "category": meta.get("category", "macro"),
+        "higher_is_better": meta.get("higher_is_better"),
         "value": latest_v,
         "value_fmt": format_value(series_id, latest_v),
         "date": latest_d,
         "trend": trend_label(points, series_id),
+        "metrics": metrics,
         "history": sparkline(points),
         "source": source,
         "fred_url": f"https://fred.stlouisfed.org/series/{series_id}",
     }
+    return row, points
+
+
+def _nearest_on_or_before_pts(points: list[tuple[str, float]], target_date: str) -> tuple[str, float] | None:
+    hit = None
+    for d, v in points:
+        if d <= target_date:
+            hit = (d, v)
+        else:
+            break
+    return hit
+
+
+def _compute_yoy_pct(points: list[tuple[str, float]]) -> dict[str, Any] | None:
+    if not points or len(points) < 13:
+        return None
+    latest_d, latest_v = points[-1]
+    try:
+        dt = datetime.strptime(latest_d, "%Y-%m-%d")
+        target_1y = (dt - timedelta(days=365)).strftime("%Y-%m-%d")
+    except Exception:
+        return None
+    hit = _nearest_on_or_before_pts(points, target_1y)
+    if not hit or hit[1] == 0:
+        return None
+    yoy = ((latest_v - hit[1]) / abs(hit[1])) * 100.0
+    # Prior YoY (~3m ago) for momentum direction
+    target_prev = (dt - timedelta(days=92)).strftime("%Y-%m-%d")
+    prev_end = _nearest_on_or_before_pts(points, target_prev)
+    yoy_prev = None
+    if prev_end:
+        try:
+            pdt = datetime.strptime(prev_end[0], "%Y-%m-%d")
+            p_base = _nearest_on_or_before_pts(points, (pdt - timedelta(days=365)).strftime("%Y-%m-%d"))
+            if p_base and p_base[1] != 0:
+                yoy_prev = ((prev_end[1] - p_base[1]) / abs(p_base[1])) * 100.0
+        except Exception:
+            yoy_prev = None
+    return {
+        "yoy_pct": round(yoy, 2),
+        "yoy_3m_ago": round(yoy_prev, 2) if yoy_prev is not None else None,
+        "date": latest_d,
+        "base_date": hit[0],
+        "direction": (
+            "rising" if (yoy_prev is not None and yoy - yoy_prev > 0.15)
+            else "falling" if (yoy_prev is not None and yoy - yoy_prev < -0.15)
+            else "flat"
+        ),
+    }
+
+
+def _clamp_score(v: float) -> int:
+    return int(max(0, min(100, round(v))))
+
+
+def build_macro_engine(
+    fred: dict[str, Any],
+    raw_points: dict[str, list[tuple[str, float]]],
+    manual: dict[str, Any],
+    ny_live: dict[str, Any] | None,
+    cp_live: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """
+    Institutional macro bull/bear analysis bundle:
+      - Fed Net Liquidity (WALCL/1000 - WTREGEN/1000 - RRPONTSYD in Billions USD)
+      - Exact YoY % for CPIAUCSL, PCEPILFE, M2SL, INDPRO, PERMIT + PAYEMS 3m avg change
+      - SPX technicals (MA50, MA200, 52W high & drawdown, golden cross)
+      - Full Treasury yield curve (3M, 2Y, 5Y, 10Y, 30Y) + un-inversion trap detector
+      - Macro Cycle Clock quadrant (Growth vs Inflation/Real-rate pressure)
+      - 5-Pillar weighted Bull/Bear Composite Score (0-100)
+      - 10-point Bear Market Signpost Checklist
+      - Active Macro Divergences
+    """
+    # 1. Fed Net Liquidity in Billions USD (CRITICAL: WALCL & WTREGEN are Millions USD, RRPONTSYD is Billions USD)
+    net_liq: dict[str, Any] | None = None
+    walcl_pts = raw_points.get("WALCL") or []
+    tga_pts = raw_points.get("WTREGEN") or []
+    rrp_pts = raw_points.get("RRPONTSYD") or []
+    if walcl_pts and tga_pts and rrp_pts:
+        nl_series: list[tuple[str, float]] = []
+        for wd, wv in walcl_pts:
+            th = _nearest_on_or_before_pts(tga_pts, wd)
+            rh = _nearest_on_or_before_pts(rrp_pts, wd)
+            if not th or not rh:
+                continue
+            val_b = (wv / 1000.0) - (th[1] / 1000.0) - rh[1]
+            nl_series.append((wd, round(val_b, 2)))
+        if len(nl_series) >= 2:
+            cur_d, cur_b = nl_series[-1]
+            d1m = _point_near_days_ago(nl_series, 30)[1]
+            d3m = _point_near_days_ago(nl_series, 91)[1]
+            d6m = _point_near_days_ago(nl_series, 182)[1]
+            chg_3m_b = round(cur_b - d3m, 1)
+            chg_3m_pct = round((chg_3m_b / d3m) * 100.0, 2) if d3m else 0.0
+            status = "expanding" if chg_3m_b > 50 else ("contracting" if chg_3m_b < -50 else "neutral")
+            net_liq = {
+                "available": True,
+                "date": cur_d,
+                "value_b": round(cur_b, 1),
+                "value_t": round(cur_b / 1000.0, 3),
+                "value_fmt": f"${cur_b/1000.0:.2f}T",
+                "walcl_b": round(walcl_pts[-1][1] / 1000.0, 1),
+                "tga_b": round(tga_pts[-1][1] / 1000.0, 1),
+                "rrp_b": round(rrp_pts[-1][1], 1),
+                "chg_1m_b": round(cur_b - d1m, 1),
+                "chg_3m_b": chg_3m_b,
+                "chg_3m_pct": chg_3m_pct,
+                "chg_6m_b": round(cur_b - d6m, 1),
+                "status": status,
+                "status_zh": "淨擴張 ↑" if status == "expanding" else ("淨回籠 ↓" if status == "contracting" else "大致平穩"),
+                "formula": "(WALCL / 1000) − (WTREGEN / 1000) − RRPONTSYD (B USD)",
+                "history": sparkline(nl_series, 60),
+            }
+
+    # 2. Exact YoY % & PAYEMS 3m avg monthly delta
+    yoy_derived: dict[str, Any] = {}
+    for sid in ("CPIAUCSL", "PCEPILFE", "M2SL", "INDPRO", "PERMIT"):
+        pts = raw_points.get(sid)
+        if pts:
+            y = _compute_yoy_pct(pts)
+            if y:
+                yoy_derived[sid] = y
+    pay_pts = raw_points.get("PAYEMS") or []
+    if len(pay_pts) >= 4:
+        deltas = [pay_pts[i][1] - pay_pts[i - 1][1] for i in range(len(pay_pts) - 3, len(pay_pts))]
+        yoy_derived["payems_3m_avg_k"] = round(sum(deltas) / len(deltas), 1)
+        yoy_derived["payems_last_mom_k"] = round(deltas[-1], 1)
+
+    # 3. S&P 500 Technicals (MA50, MA200, 52w high & drawdown)
+    spx_tech: dict[str, Any] | None = None
+    spx_pts = raw_points.get("SP500") or []
+    if len(spx_pts) >= 20:
+        latest_spx = spx_pts[-1][1]
+        vals = [v for _, v in spx_pts]
+        ma50 = sum(vals[-50:]) / len(vals[-50:]) if len(vals) >= 50 else None
+        ma200 = sum(vals[-200:]) / len(vals[-200:]) if len(vals) >= 200 else None
+        cutoff_52w = (datetime.strptime(spx_pts[-1][0], "%Y-%m-%d") - timedelta(days=366)).strftime("%Y-%m-%d")
+        vals_52w = [v for d, v in spx_pts if d >= cutoff_52w] or vals
+        hi_52w = max(vals_52w)
+        dd_52w = ((latest_spx - hi_52w) / hi_52w) * 100.0 if hi_52w else 0.0
+        pct_vs_200 = ((latest_spx - ma200) / ma200) * 100.0 if ma200 else None
+        golden = (ma50 > ma200) if (ma50 is not None and ma200 is not None) else None
+        if pct_vs_200 is not None:
+            regime_zh = "多頭結構（站穩200日線）" if (pct_vs_200 > 0 and dd_52w > -10) else ("均線整理／警戒" if (pct_vs_200 > -3 or dd_52w > -15) else "熊市結構（跌破200日線）")
+        else:
+            regime_zh = "高檔整理" if dd_52w > -10 else "回調警戒"
+        spx_tech = {
+            "latest": round(latest_spx, 2),
+            "date": spx_pts[-1][0],
+            "ma50": round(ma50, 2) if ma50 is not None else None,
+            "ma200": round(ma200, 2) if ma200 is not None else None,
+            "pct_vs_ma200": round(pct_vs_200, 2) if pct_vs_200 is not None else None,
+            "high_52w": round(hi_52w, 2),
+            "drawdown_52w_pct": round(dd_52w, 2),
+            "golden_cross": golden,
+            "regime_zh": regime_zh,
+        }
+
+    # 4. Yield Curve Snapshot & Un-inversion Bull-Trap Detector
+    curve_defs = [("3M", "DGS3MO"), ("2Y", "DGS2"), ("5Y", "DGS5"), ("10Y", "DGS10"), ("30Y", "DGS30")]
+    latest_curve = []
+    ago_1m_curve = []
+    for lbl, sid in curve_defs:
+        pts = raw_points.get(sid) or []
+        if pts:
+            latest_curve.append({"tenor": lbl, "sid": sid, "value": round(pts[-1][1], 3), "date": pts[-1][0]})
+            p1m = _point_near_days_ago(pts, 30)
+            ago_1m_curve.append({"tenor": lbl, "sid": sid, "value": round(p1m[1], 3), "date": p1m[0]})
+    t210_pts = raw_points.get("T10Y2Y") or []
+    was_inverted_18m = any(v < 0 for _, v in t210_pts) if t210_pts else False
+    cur_2s10s = fred.get("T10Y2Y", {}).get("value")
+    d1m_2s10s = (fred.get("T10Y2Y", {}).get("metrics") or {}).get("delta_1m")
+    if cur_2s10s is not None and cur_2s10s < 0:
+        trap_state, trap_zh = "inverted", "倒掛警示（長短利差為負）"
+    elif cur_2s10s is not None and was_inverted_18m and 0 <= cur_2s10s <= 0.50:
+        trap_state, trap_zh = "un_inversion_trap", "解除倒掛觀察期（歷史衰退多發生於轉正走陡階段）"
+    elif d1m_2s10s is not None and d1m_2s10s < -0.10:
+        trap_state, trap_zh = "flattening", "正斜率收窄／趨平中"
+    else:
+        trap_state, trap_zh = "normal", "正斜率正常區間"
+    yield_curve = {
+        "latest": latest_curve,
+        "ago_1m": ago_1m_curve,
+        "un_inversion_watch": {
+            "was_inverted_18m": was_inverted_18m,
+            "current_spread_2s10s": round(float(cur_2s10s), 2) if cur_2s10s is not None else None,
+            "state": trap_state,
+            "label_zh": trap_zh,
+        },
+    }
+
+    # 5. Macro Cycle Clock (Growth Momentum vs Inflation / Real-Rate Pressure)
+    inds = (manual.get("indicators") or {})
+    ism_v = (inds.get("ISM_PMI") or {}).get("value")
+    lei_mom = (inds.get("LEI") or {}).get("mom_pct")
+    cfnai_v = (fred.get("CFNAIMA3") or {}).get("value")
+    indpro_yoy = (yoy_derived.get("INDPRO") or {}).get("yoy_pct")
+    ic4_v = (fred.get("IC4WSA") or {}).get("value")
+    g_pts: list[float] = []
+    if ism_v is not None:
+        g_pts.append(max(-2.0, min(2.0, (float(ism_v) - 50.0) / 3.0)))
+    if cfnai_v is not None:
+        g_pts.append(max(-2.0, min(2.0, float(cfnai_v) * 2.2)))
+    if indpro_yoy is not None:
+        g_pts.append(max(-2.0, min(2.0, float(indpro_yoy) / 2.0)))
+    if lei_mom is not None:
+        g_pts.append(max(-2.0, min(2.0, float(lei_mom) * 2.5)))
+    if ic4_v is not None:
+        g_pts.append(1.0 if float(ic4_v) < 220000 else (-1.0 if float(ic4_v) > 270000 else 0.0))
+    growth_score = round(sum(g_pts) / len(g_pts), 2) if g_pts else 0.0
+
+    cpi_y = yoy_derived.get("CPIAUCSL")
+    pce_y = yoy_derived.get("PCEPILFE")
+    be10 = (fred.get("T10YIE") or {}).get("value")
+    tips10 = (fred.get("DFII10") or {}).get("value")
+    dff_v = (fred.get("DFF") or {}).get("value")
+    i_pts: list[float] = []
+    if pce_y:
+        i_pts.append(max(-2.0, min(2.0, (float(pce_y["yoy_pct"]) - 2.3) / 0.8)))
+    elif cpi_y:
+        i_pts.append(max(-2.0, min(2.0, (float(cpi_y["yoy_pct"]) - 2.5) / 1.0)))
+    if be10 is not None:
+        i_pts.append(max(-2.0, min(2.0, (float(be10) - 2.25) / 0.35)))
+    if tips10 is not None:
+        i_pts.append(max(-2.0, min(2.0, (float(tips10) - 1.5) / 0.6)))
+    elif dff_v is not None:
+        i_pts.append(max(-2.0, min(2.0, (float(dff_v) - 3.5) / 1.2)))
+    inflation_score = round(sum(i_pts) / len(i_pts), 2) if i_pts else 0.0
+
+    if growth_score >= 0 and inflation_score < 0:
+        quad, quad_zh, quad_desc = "goldilocks", "復甦／金髮姑娘", "增長穩健且通脹/實質利率壓力受控，歷史上最利好風險資產與成長股。"
+    elif growth_score >= 0 and inflation_score >= 0:
+        quad, quad_zh, quad_desc = "reflation", "過熱／再通脹擴張", "經濟維持擴張但通脹或高利率黏性偏強，關注估值壓縮、週期與抗通脹資產。"
+    elif growth_score < 0 and inflation_score >= 0:
+        quad, quad_zh, quad_desc = "stagflation", "滯脹警戒", "增長放緩同時通脹／利率居高不下，政策空間受限，對股債均具挑戰。"
+    else:
+        quad, quad_zh, quad_desc = "recession", "衰退／通縮防衛", "增長與通脹同步降溫，防禦資產與長端國債通常較具避險價值。"
+    cycle_clock = {
+        "growth_score": growth_score,
+        "inflation_score": inflation_score,
+        "quadrant": quad,
+        "label_zh": quad_zh,
+        "desc_zh": quad_desc,
+    }
+
+    # 6. Five-Pillar Weighted Bull/Bear Index (0-100)
+    # Pillar 1: Rates & Curve (20%)
+    r_score = 55.0
+    if cur_2s10s is not None:
+        r_score += 22.0 if cur_2s10s > 0.25 else (12.0 if cur_2s10s > 0 else -25.0)
+    t103m = (fred.get("T10Y3M") or {}).get("value")
+    if t103m is not None:
+        r_score += 18.0 if t103m > 0.30 else (8.0 if t103m > 0 else -22.0)
+    if tips10 is not None:
+        r_score += 10.0 if tips10 < 1.5 else (-12.0 if tips10 > 2.2 else 0.0)
+    if trap_state == "un_inversion_trap":
+        r_score -= 10.0
+
+    # Pillar 2: Liquidity & Financial Conditions (20%)
+    l_score = 55.0
+    if net_liq:
+        l_score += 20.0 if net_liq["status"] == "expanding" else (-20.0 if net_liq["status"] == "contracting" else 0.0)
+    m2_y = (yoy_derived.get("M2SL") or {}).get("yoy_pct")
+    if m2_y is not None:
+        l_score += 12.0 if m2_y > 2.0 else (-18.0 if m2_y < 0 else 4.0)
+    nfci_v = (fred.get("NFCI") or {}).get("value")
+    if nfci_v is not None:
+        l_score += 15.0 if nfci_v < -0.2 else (-25.0 if nfci_v > 0.2 else 5.0)
+    stl_v = (fred.get("STLFSI4") or {}).get("value")
+    if stl_v is not None:
+        l_score += 10.0 if stl_v < -0.2 else (-20.0 if stl_v > 0.5 else 0.0)
+
+    # Pillar 3: Credit & Market Technicals (25%)
+    c_score = 55.0
+    hy_v = (fred.get("BAMLH0A0HYM2") or {}).get("value")
+    if hy_v is not None:
+        c_score += 20.0 if hy_v < 3.2 else (8.0 if hy_v < 3.8 else (-15.0 if hy_v < 5.0 else -35.0))
+    vix_v = (fred.get("VIXCLS") or {}).get("value")
+    if vix_v is not None:
+        c_score += 12.0 if vix_v < 16 else (0.0 if vix_v < 22 else (-15.0 if vix_v < 30 else -30.0))
+    if spx_tech:
+        if spx_tech["pct_vs_ma200"] is not None:
+            c_score += 15.0 if spx_tech["pct_vs_ma200"] > 2 else (5.0 if spx_tech["pct_vs_ma200"] > 0 else -22.0)
+        if spx_tech["drawdown_52w_pct"] < -15:
+            c_score -= 18.0
+        elif spx_tech["drawdown_52w_pct"] < -10:
+            c_score -= 8.0
+
+    # Pillar 4: Labor & Recession Triggers (20%)
+    lab_score = 55.0
+    if ic4_v is not None:
+        lab_score += 20.0 if ic4_v < 210000 else (8.0 if ic4_v < 240000 else (-18.0 if ic4_v < 280000 else -32.0))
+    sahm_v = (fred.get("SAHMREALTIME") or {}).get("value")
+    if sahm_v is not None:
+        lab_score += 15.0 if sahm_v < 0.2 else (0.0 if sahm_v < 0.35 else (-20.0 if sahm_v < 0.50 else -38.0))
+    p3m = yoy_derived.get("payems_3m_avg_k")
+    if p3m is not None:
+        lab_score += 12.0 if p3m > 120 else (0.0 if p3m > 50 else -20.0)
+
+    # Pillar 5: Real Economy & Surveys (15%)
+    e_score = 50.0
+    if ism_v is not None:
+        e_score += 18.0 if float(ism_v) >= 52 else (4.0 if float(ism_v) >= 50 else -20.0)
+    if lei_mom is not None:
+        e_score += 10.0 if float(lei_mom) > 0 else (-14.0 if float(lei_mom) <= -0.3 else -6.0)
+    tcb_c = (inds.get("TCB_CONSUMER") or {}).get("value")
+    if tcb_c is not None:
+        e_score += 8.0 if float(tcb_c) >= 100 else (-10.0 if float(tcb_c) < 88 else 0.0)
+    umc_v = (fred.get("UMCSENT") or {}).get("value")
+    if umc_v is not None:
+        e_score += 8.0 if float(umc_v) >= 75 else (-12.0 if float(umc_v) < 60 else 0.0)
+    if indpro_yoy is not None:
+        e_score += 10.0 if indpro_yoy > 1.0 else (-12.0 if indpro_yoy < -0.5 else 0.0)
+
+    pillars = [
+        {"id": "rates", "label_zh": "利率與曲線", "weight": 0.20, "score": _clamp_score(r_score)},
+        {"id": "liquidity", "label_zh": "流動性與環境", "weight": 0.20, "score": _clamp_score(l_score)},
+        {"id": "credit_tech", "label_zh": "信用與技術", "weight": 0.25, "score": _clamp_score(c_score)},
+        {"id": "labor", "label_zh": "勞動與衰退", "weight": 0.20, "score": _clamp_score(lab_score)},
+        {"id": "economy", "label_zh": "實體與調查", "weight": 0.15, "score": _clamp_score(e_score)},
+    ]
+    composite = _clamp_score(sum(p["score"] * p["weight"] for p in pillars))
+    comp_tone = "bull" if composite >= 62 else ("bear" if composite <= 40 else "neutral")
+    comp_label = "偏牛擴張" if comp_tone == "bull" else ("偏熊防衛" if comp_tone == "bear" else "震盪過渡")
+
+    # 7. 10-Point Bear Market Signpost Checklist
+    def _sp(sid: str, name: str, val_fmt: str, thr: str, status: str, pillar: str) -> dict[str, str]:
+        return {"id": sid, "name_zh": name, "value_fmt": val_fmt, "threshold_zh": thr, "status": status, "pillar": pillar}
+
+    signposts = [
+        _sp(
+            "curve_2s10s", "2s10s 曲線 / 解除倒掛",
+            f"{cur_2s10s:+.2f} pp" if cur_2s10s is not None else "—",
+            "倒掛 <0 或解除觀察",
+            "triggered" if trap_state == "inverted" else ("watch" if trap_state in ("un_inversion_trap", "flattening") else "ok"),
+            "rates",
+        ),
+        _sp(
+            "sahm", "薩姆規則 Sahm Rule",
+            f"{sahm_v:.2f} pp" if sahm_v is not None else "待同步",
+            "≥0.50 觸發衰退",
+            "ok" if sahm_v is None else ("triggered" if sahm_v >= 0.50 else ("watch" if sahm_v >= 0.35 else "ok")),
+            "labor",
+        ),
+        _sp(
+            "hy_oas", "高收益債利差 HY OAS",
+            f"{hy_v:.2f}%" if hy_v is not None else "—",
+            "≥4.5% 警戒 / ≥5% 危機",
+            "ok" if hy_v is None else ("triggered" if hy_v >= 5.0 else ("watch" if hy_v >= 3.5 else "ok")),
+            "credit_tech",
+        ),
+        _sp(
+            "spx_200d", "標普500 vs 200日均線",
+            f"{spx_tech['pct_vs_ma200']:+.1f}%" if (spx_tech and spx_tech["pct_vs_ma200"] is not None) else (f"回撤 {spx_tech['drawdown_52w_pct']:.1f}%" if spx_tech else "—"),
+            "跌破200DMA轉弱",
+            "ok" if not spx_tech else (
+                "triggered" if ((spx_tech["pct_vs_ma200"] is not None and spx_tech["pct_vs_ma200"] < -2) or spx_tech["drawdown_52w_pct"] < -15)
+                else ("watch" if ((spx_tech["pct_vs_ma200"] is not None and spx_tech["pct_vs_ma200"] < 1) or spx_tech["drawdown_52w_pct"] < -8) else "ok")
+            ),
+            "credit_tech",
+        ),
+        _sp(
+            "net_liq", "聯儲淨流動性 (3M)",
+            f"{net_liq['chg_3m_b']:+.0f}B" if net_liq else "待同步",
+            "<-$50B 為淨回籠",
+            "ok" if not net_liq else ("triggered" if net_liq["chg_3m_b"] < -150 else ("watch" if net_liq["chg_3m_b"] < -50 else "ok")),
+            "liquidity",
+        ),
+        _sp(
+            "nfci", "芝加哥聯儲 NFCI",
+            f"{nfci_v:+.2f}" if nfci_v is not None else "待同步",
+            ">0 金融條件收緊",
+            "ok" if nfci_v is None else ("triggered" if nfci_v > 0.5 else ("watch" if nfci_v > 0 else "ok")),
+            "liquidity",
+        ),
+        _sp(
+            "claims", "初領救濟 4週平均",
+            f"{int(ic4_v):,}" if ic4_v is not None else "—",
+            ">250k 警戒 / >280k 惡化",
+            "ok" if ic4_v is None else ("triggered" if ic4_v > 280000 else ("watch" if ic4_v > 240000 else "ok")),
+            "labor",
+        ),
+        _sp(
+            "ism_lei", "ISM PMI & LEI 動能",
+            f"{ism_v} / {lei_mom:+.1f}%" if (ism_v is not None and lei_mom is not None) else "—",
+            "PMI<50 或 LEI 連跌",
+            "triggered" if (ism_v is not None and float(ism_v) < 48) else ("watch" if ((lei_mom is not None and float(lei_mom) < -0.2) or (ism_v is not None and float(ism_v) < 50)) else "ok"),
+            "economy",
+        ),
+        _sp(
+            "sentiment", "消費者信心與預期",
+            f"UMC {umc_v:.1f}" if umc_v is not None else "—",
+            "UMC <65 / TCB預期 <80",
+            "triggered" if (umc_v is not None and float(umc_v) < 55) else ("watch" if (umc_v is not None and float(umc_v) < 65) else "ok"),
+            "economy",
+        ),
+        _sp(
+            "vix", "VIX 恐慌指數",
+            f"{vix_v:.2f}" if vix_v is not None else "待同步",
+            "≥20 警戒 / ≥30 恐慌",
+            "ok" if vix_v is None else ("triggered" if vix_v >= 30 else ("watch" if vix_v >= 20 else "ok")),
+            "credit_tech",
+        ),
+    ]
+
+    # 8. Auto-detected Macro Divergences
+    divergences: list[dict[str, str]] = []
+    if hy_v is not None and spx_tech and hy_v >= 3.5 and spx_tech["drawdown_52w_pct"] > -8:
+        divergences.append({
+            "severity": "watch",
+            "title_zh": "股債信用背離",
+            "detail_zh": f"標普 500 仍在高檔（回撤 {spx_tech['drawdown_52w_pct']:.1f}%），但高收益債利差 HY OAS 已走闊至 {hy_v:.2f}%（逼近歷史 p90），需警惕信用市場領先股市轉弱。",
+        })
+    if umc_v is not None and float(umc_v) < 60 and ic4_v is not None and float(ic4_v) < 220000:
+        divergences.append({
+            "severity": "watch",
+            "title_zh": "軟硬數據明顯分歧",
+            "detail_zh": f"硬數據就業極度強勁（4週初領 {int(ic4_v):,}），但密歇根消費者信心僅 {umc_v:.1f}（低於歷史 p10），反映家庭對物價與利率體感偏弱。",
+        })
+    if lei_mom is not None and float(lei_mom) < -0.2 and ism_v is not None and float(ism_v) >= 52:
+        divergences.append({
+            "severity": "watch",
+            "title_zh": "領先指標 vs 製造業分歧",
+            "detail_zh": f"ISM 製造業 PMI ({ism_v}) 仍處強擴張區間，但 Conference Board LEI 月跌 {lei_mom}%，顯示建築許可與消費預期正在拖累未來動能。",
+        })
+    if trap_state in ("un_inversion_trap", "flattening"):
+        divergences.append({
+            "severity": "info",
+            "title_zh": "殖利率曲線動能提醒",
+            "detail_zh": trap_zh,
+        })
+
+    return {
+        "generated_at": datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT"),
+        "net_liquidity": net_liq,
+        "yoy_derived": yoy_derived,
+        "spx_technicals": spx_tech,
+        "yield_curve": yield_curve,
+        "cycle_clock": cycle_clock,
+        "five_pillars": {
+            "composite_bull_score": composite,
+            "tone": comp_tone,
+            "label_zh": comp_label,
+            "pillars": pillars,
+        },
+        "signposts": signposts,
+        "divergences": divergences,
+        "nyfed_pct": ny_live.get("value_pct") if ny_live else None,
+        "cp_pct": cp_live.get("value_pct") if cp_live else None,
+    }
+
+
+def sync_history_ref_latest(fred: dict[str, Any]) -> None:
+    """Keep docs/history_ref.json `latest` snapshots aligned with docs/data.json."""
+    href_path = DOCS / "history_ref.json"
+    if not href_path.exists():
+        return
+    try:
+        href = json.loads(href_path.read_text(encoding="utf-8"))
+        normals = href.get("normals") or {}
+        changed = False
+        for sid, norm in normals.items():
+            row = fred.get(sid)
+            if not row or not isinstance(norm, dict):
+                continue
+            new_latest = {
+                "date": row["date"],
+                "value": row["value"],
+                "value_fmt": row["value_fmt"],
+            }
+            if norm.get("latest") != new_latest:
+                norm["latest"] = new_latest
+                changed = True
+            # Attach historical p10/median/p90 summary onto fred row too
+            row["history_norm"] = {
+                "mean": norm.get("mean"),
+                "median": norm.get("median"),
+                "p10": norm.get("p10"),
+                "p90": norm.get("p90"),
+                "p10_fmt": norm.get("p10_fmt"),
+                "p90_fmt": norm.get("p90_fmt"),
+                "median_fmt": norm.get("median_fmt"),
+            }
+        if changed:
+            href["latest_synced_at"] = datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT")
+            href_path.write_text(json.dumps(href, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except Exception as e:
+        print(f"  history_ref sync warning: {e}", file=sys.stderr)
 
 
 def main() -> int:
@@ -1375,12 +2112,14 @@ def main() -> int:
     prev_fred = (previous or {}).get("fred") or {}
 
     fred: dict[str, Any] = {}
+    raw_points_map: dict[str, list[tuple[str, float]]] = {}
     errors: list[str] = []
     kept_previous: list[str] = []
     for sid, meta in SERIES.items():
         print(f"Fetching {sid}...")
         try:
-            fred[sid] = fetch_one(sid, meta, api_key)
+            fred[sid], raw_pts = fetch_one(sid, meta, api_key)
+            raw_points_map[sid] = raw_pts
             print(f"  → {fred[sid]['value_fmt']} @ {fred[sid]['date']} [{fred[sid]['source']}]")
         except Exception as e:
             msg = f"{sid}: {e}"
@@ -1401,6 +2140,7 @@ def main() -> int:
                     file=sys.stderr,
                 )
 
+    sync_history_ref_latest(fred)
     manual = load_manual()
     badge = compute_badge(fred, manual)
     site_risk = compute_site_risk(badge)
@@ -1486,12 +2226,27 @@ def main() -> int:
         print(f"  ERROR {msg}", file=sys.stderr)
         errors.append(msg)
 
+    macro_engine = None
+    try:
+        macro_engine = build_macro_engine(fred, raw_points_map, manual, ny_live, cp_live)
+        fp = macro_engine["five_pillars"]
+        print(
+            f"Macro engine OK: bull_score={fp['composite_bull_score']}/100 ({fp['label_zh']}), "
+            f"quadrant={macro_engine['cycle_clock']['quadrant']}, "
+            f"net_liq={(macro_engine['net_liquidity'] or {}).get('value_fmt', 'n/a')}"
+        )
+    except Exception as e:
+        msg = f"macro_engine: {e}"
+        print(f"  ERROR {msg}", file=sys.stderr)
+        errors.append(msg)
+
     payload = {
         "generated_at": now_hkt,
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "fetch_mode": mode,
         "badge": badge,
         "site_risk": site_risk,
+        "macro_engine": macro_engine,
         "public_probs": {
             "primary": primary,
             "models": public_models,
