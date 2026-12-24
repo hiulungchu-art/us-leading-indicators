@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24 08:41 HKT",
-  "generated_at_utc": "2026-12-24T00:41:05Z",
+  "generated_at": "2026-12-25 03:19 HKT",
+  "generated_at_utc": "2026-12-24T19:19:06Z",
   "disclaimer_zh": "公開模型數值，非本站預測、非投資建議。",
   "disclaimer_en": "Published model figures — not this site's forecast. Not investment advice.",
   "models": [
@@ -48,9 +48,9 @@
     "id": "site_rule_risk",
     "label_zh": "本站規則評估 · 衰退／急挫風險",
     "label_en": "Site rule-based recession/crash risk",
-    "value_pct": 30.0,
-    "value_pct_raw": 30.0,
-    "score": 2,
+    "value_pct": 20.0,
+    "value_pct_raw": 20.0,
+    "score": 3,
     "votes_cast": 5,
     "status": "偏牛",
     "status_en": "Lean bullish",
@@ -77,19 +77,19 @@
         "name": "失業救濟",
         "vote": 1,
         "risk_contrib": 0.0,
-        "detail": "187,000 低位穩定（4週 -5.3%）"
+        "detail": "184,500 低位穩定（4週 -6.1%）"
       },
       {
         "name": "HY OAS",
         "vote": 0,
         "risk_contrib": 50.0,
-        "detail": "3.58% 中性（1月 -0.18 pp）"
+        "detail": "3.55% 中性（1月 -0.08 pp）"
       },
       {
         "name": "標普500",
-        "vote": -1,
-        "risk_contrib": 100.0,
-        "detail": "近3個月 -5.0%"
+        "vote": 0,
+        "risk_contrib": 50.0,
+        "detail": "近3個月 -4.2%"
       }
     ],
     "note_zh": "由本頁同一套領先指標投票映射而成，唔係概率校準、未做歷史股災回測，唔係投資建議。",
@@ -111,7 +111,7 @@
       "t10y3m": "eco3min_fred_mirror",
       "recpro": "local_fred_cache"
     },
-    "site_risk_note_zh": "本站規則評估而家 30.0% 係領先指標投票映射，唔係概率校準、未做股災回測，所以對照表只放 NY Fed / Chauvet–Piger 公開模型。",
+    "site_risk_note_zh": "本站規則評估而家 20.0% 係領先指標投票映射，唔係概率校準、未做股災回測，所以對照表只放 NY Fed / Chauvet–Piger 公開模型。",
     "site_risk_note_en": "Site rule risk is a transparent vote mapping — not a calibrated probability and not backtested to crashes. Crash history table covers published models only.",
     "rows": [
       {
@@ -542,6 +542,6 @@
       "nyfed_alpha": -0.5333,
       "nyfed_beta": -0.633
     },
-    "site_risk_current_pct": 30.0
+    "site_risk_current_pct": 20.0
   }
 }
