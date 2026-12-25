@@ -46,9 +46,9 @@
       "p10_fmt": "-0.26",
       "p90_fmt": "2.19",
       "latest": {
-        "date": "2026-12-23",
-        "value": 0.17,
-        "value_fmt": "0.17"
+        "date": "2026-12-24",
+        "value": 0.19,
+        "value_fmt": "0.19"
       },
       "trailing_10y": {
         "n_obs": 2502,
@@ -84,9 +84,9 @@
       "p10_fmt": "-0.92",
       "p90_fmt": "2.88",
       "latest": {
-        "date": "2026-12-22",
-        "value": 0.88,
-        "value_fmt": "0.88"
+        "date": "2026-12-23",
+        "value": 0.89,
+        "value_fmt": "0.89"
       },
       "trailing_10y": {
         "n_obs": 2502,
@@ -2667,5 +2667,5 @@
     "BAMLH0A0HYM2（HY OAS）：FRED 自約 2026-04 起只保留約 3 年；更早股災無 FRED 數值可取。長歷史信用利差改用 BAA10Y。",
     "SP500：FRED 日線約僅 10 年；1987／2000／2007 事件無 FRED SPX 水平可取。"
   ],
-  "latest_synced_at": "2026-12-25 03:19 HKT"
+  "latest_synced_at": "2026-12-25 08:36 HKT"
 }

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25 03:19 HKT",
-  "generated_at_utc": "2026-12-24T19:19:06Z",
+  "generated_at": "2026-12-25 08:36 HKT",
+  "generated_at_utc": "2026-12-25T00:36:13Z",
   "disclaimer_zh": "公開模型數值，非本站預測、非投資建議。",
   "disclaimer_en": "Published model figures — not this site's forecast. Not investment advice.",
   "models": [
@@ -65,7 +65,7 @@
         "name": "2s10s",
         "vote": 1,
         "risk_contrib": 0.0,
-        "detail": "+0.17 pp 正斜率"
+        "detail": "+0.19 pp 正斜率"
       },
       {
         "name": "ISM PMI",
