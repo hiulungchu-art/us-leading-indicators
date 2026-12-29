@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29 11:10 HKT",
-  "generated_at_utc": "2026-12-29T03:10:25Z",
+  "generated_at": "2026-12-30 04:32 HKT",
+  "generated_at_utc": "2026-12-29T20:32:58Z",
   "disclaimer_zh": "公開模型數值，非本站預測、非投資建議。",
   "disclaimer_en": "Published model figures — not this site's forecast. Not investment advice.",
   "models": [
@@ -83,13 +83,13 @@
         "name": "HY OAS",
         "vote": 0,
         "risk_contrib": 50.0,
-        "detail": "3.53% 中性（1月 -0.19 pp）"
+        "detail": "3.52% 中性（1月 -0.16 pp）"
       },
       {
         "name": "標普500",
         "vote": 0,
         "risk_contrib": 50.0,
-        "detail": "近3個月 -4.0%"
+        "detail": "近3個月 -3.3%"
       }
     ],
     "note_zh": "由本頁同一套領先指標投票映射而成，唔係概率校準、未做歷史股災回測，唔係投資建議。",
