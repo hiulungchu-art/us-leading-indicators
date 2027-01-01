@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2027-01-01T01:32:52Z",
-  "fetched_at_hkt": "2027-01-01 09:32:52 HKT",
+  "fetched_at": "2027-01-01T20:37:33Z",
+  "fetched_at_hkt": "2027-01-02 04:37:33 HKT",
   "source": "github_actions_live",
   "quotes_count": 14,
   "quotes": {
@@ -139,37 +139,12 @@
       "decimals": 2,
       "invertColor": true,
       "price": 17.69,
-      "prevClose": 16.82,
-      "change": 0.87,
-      "changePct": 5.17,
+      "prevClose": 17.69,
+      "change": 0.0,
+      "changePct": 0.0,
       "marketState": null,
       "timestamp": "2026-12-31T21:15:01Z",
-      "spark": [
-        18.36,
-        18.22,
-        18.58,
-        18.95,
-        18.69,
-        18.58,
-        18.76,
-        18.71,
-        19.33,
-        19.07,
-        19.2,
-        19.04,
-        18.61,
-        18.63,
-        18.55,
-        18.41,
-        18.44,
-        18.16,
-        18.09,
-        17.86,
-        17.9,
-        17.89,
-        17.68,
-        17.69
-      ],
+      "spark": [],
       "source": "yahoo_v8"
     },
     "^TNX": {
@@ -355,6 +330,7 @@
       "marketState": null,
       "timestamp": "2026-12-31T23:00:03Z",
       "spark": [
+        107.388,
         107.413,
         107.378,
         107.424,
@@ -377,7 +353,6 @@
         107.449,
         107.449,
         107.449,
-        107.447,
         107.447
       ],
       "source": "yahoo_v8"
