@@ -406,6 +406,8 @@
     </div>
   </header>
 
+  <div class="trap-banner warn" id="fred-fallback" role="status" hidden></div>
+
   <!-- Chapter Navigation -->
   <nav class="chapter-nav">
     <a class="ch-pill" href="#sec-overview">一、牛熊總覽</a>
@@ -1141,6 +1143,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="ind-val tabular">${esc(s.value_fmt)}</div>
             <div class="mono" style="font-size:11px;color:var(--ink-3)">${esc(s.unit)}</div>
           </div>
+          ${s.stale ? '<div class="pill warn">沿用上次數值 · Previous reading</div>' : ""}
           <div class="spark-wrap"><canvas id="sp-${id}"></canvas></div>
           ${np ? `<div class="range-box">
             <div class="range-lbl"><span>p10 ${esc(np.p10_fmt)}</span><span>${esc(np.zone_zh)}</span><span>p90 ${esc(np.p90_fmt)}</span></div>
@@ -1285,6 +1288,13 @@ document.addEventListener("DOMContentLoaded", () => {
     $("clock-et").textContent = market.etTime;
     $("pulse-dot").className = "dot-live" + (market.isActive ? "" : " closed");
     $("sync-meta").textContent = `FRED: ${data.generated_at || "—"} | Manual: ${(data.manual && data.manual.updated) || "—"} | Live: ${(live && live.fetched_at_hkt) || "收盤基準"}`;
+
+    const carried = Object.keys(data.fred || {}).filter((id) => data.fred[id]?.stale);
+    const notice = $("fred-fallback");
+    notice.hidden = carried.length === 0;
+    notice.textContent = carried.length
+      ? `部分 FRED 指標更新失敗，沿用上次數值。Some FRED updates failed. Showing previous readings for ${carried.join(", ")}.`
+      : "";
 
     renderTicker(live, data);
     renderOverview(data);
